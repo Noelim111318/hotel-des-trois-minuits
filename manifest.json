@@ -3,7 +3,7 @@
   "name": "Hôtel des Trois Minuits",
   "short_name": "Trois Minuits",
   "description": "Un jeu d'aventure à l'ancienne : un ascenseur coincé entre 1926, 1976 et 2026, et une seule nuit pour le réparer.",
-  "version": "v1.0.1",
+  "version": "v1.0.3",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",
