@@ -3,7 +3,7 @@
  */
 (function () {
   'use strict';
-  var APP_VERSION = 'v1.0.0';
+  var APP_VERSION = 'v1.0.1';
   const E = window.AppEngine, D = window.APP_DATA, Art = window.Art, Son = window.Son, A = window.Aventure.create(D);
   const $ = (id) => document.getElementById(id);
 
@@ -154,7 +154,7 @@
     if (n === 'glisse') { const c = me, x0 = c.x, d = 900; add(d, (p, k) => { c.x = x0 + Math.sin(k * Math.PI) * 34; c.dy = -Math.abs(Math.sin(k * 9)) * 10; c.dir = Math.floor(k * 8) % 2 ? 1 : -1; }); setTimeout(() => { c.dy = 0; c.x = x0; }, d + 40); }
     if (n === 'vin') add(600, (p, k) => { for (let i = 0; i < 14; i++) p.r(me.x + (240 - me.x) * k + Math.sin(i * 5) * 20 * k, 100 - Math.sin(k * 2.4) * 34 + Math.cos(i * 3) * 14 * k, 3, 3, '#7c1430'); }, true);
     if (n === 'poussiere') add(1300, (p, k) => { for (let i = 0; i < 24; i++) { const a = (k * 1.4 + i / 24) % 1; p.a(1 - a, () => p.e(86 + (me.x - 86) * a + Math.sin(i * 7) * 16 * (1 - a), 74 + 52 * a + Math.cos(i * 5) * 16 * (1 - a), 4 - a * 3, 4 - a * 3, i % 2 ? '#a8967c' : '#8a7a64')); } }, true);
-    if (n === 'loupe') add(1500, (p, k) => { const X = 384 + k * 22, Y = 66 - Math.sin(k * 3) * 6; p.ring(X, Y, 15, 15, '#d6a347', 2); p.a(0.35, () => p.e(X, Y, 14, 14, '#dff4ff')); p.r(X - 1, Y - 5, 3, 11, '#ffe08a').r(X - 5, Y - 1, 11, 3, '#ffe08a').line(X + 11, Y + 11, X + 19, Y + 19, '#6b4420', 3); }, true);
+    if (n === 'loupe') add(1500, (p, k) => { const X = 389 + k * 22, Y = 66 - Math.sin(k * 3) * 6; p.ring(X, Y, 15, 15, '#d6a347', 2); p.a(0.35, () => p.e(X, Y, 14, 14, '#dff4ff')); p.r(X - 1, Y - 5, 3, 11, '#ffe08a').r(X - 5, Y - 1, 11, 3, '#ffe08a').line(X + 11, Y + 11, X + 19, Y + 19, '#6b4420', 3); }, true);
   }
   async function fadeTo(v) { const a = fade, t0 = performance.now(); for (;;) { const k = Math.min(1, (performance.now() - t0) / 200); fade = a + (v - a) * k; if (k >= 1) return; await sleep(16); } }
 
